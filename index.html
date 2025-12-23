@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tez Yozish Mashg'uloti</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-100 min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="w-full max-w-3xl bg-white rounded-lg shadow-lg p-6">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-8">Tez Yozish Mashg'uloti</h1>
+        
+        <div class="mb-6">
+            <div class="flex justify-between items-center mb-2">
+                <span class="text-gray-600">Vaqt: <span id="time">60</span>s</span>
+                <span class="text-gray-600">Tezlik: <span id="wpm">0</span> so'z/min</span>
+                <span class="text-gray-600">To'g'ri: <span id="correct">0</span></span>
+                <span class="text-gray-600">Xato: <span id="incorrect">0</span></span>
+            </div>
+            
+            <div id="text-display" class="bg-gray-50 p-4 rounded-lg mb-4 text-lg text-gray-800 h-32 overflow-y-auto">
+                Matn yuklanmoqda...
+            </div>
+            
+            <textarea 
+                id="text-input" 
+                class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                rows="4"
+                placeholder="Mashqni boshlash uchun shu yerga yozing..."
+                disabled
+            ></textarea>
+        </div>
+        
+        <div class="flex justify-center">
+            <button id="start-btn" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-6 rounded-lg transition">
+                Boshlash
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
