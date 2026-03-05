@@ -14,9 +14,36 @@ const textDisplay = document.getElementById('text-display');
 const textInput = document.getElementById('text-input');
 const timeDisplay = document.getElementById('time');
 const wpmDisplay = document.getElementById('wpm');
+const accuracyDisplay = document.getElementById('accuracy');
 const correctDisplay = document.getElementById('correct');
 const incorrectDisplay = document.getElementById('incorrect');
 const startButton = document.getElementById('start-btn');
+const themeToggle = document.getElementById('theme-toggle');
+const progressFill = document.getElementById('progress-fill');
+const easyBtn = document.getElementById('easy-btn');
+const mediumBtn = document.getElementById('medium-btn');
+const hardBtn = document.getElementById('hard-btn');
+
+// Theme toggle
+themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    themeToggle.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+});
+
+// Difficulty buttons
+[easyBtn, mediumBtn, hardBtn].forEach(btn => btn.addEventListener('click', (e) => {
+    difficulty = e.target.id.replace('-btn', '');
+    [easyBtn, mediumBtn, hardBtn].forEach(b => b.classList.remove('active'));
+    e.target.classList.add('active');
+    setDifficultyTime();
+}));
+
+function setDifficultyTime() {
+    const times = { easy: 30, medium: 60, hard: 120 };
+    timeLeft = times[difficulty];
+    updateStats();
+}
 
 // Game variables
 let timeLeft = 60;
@@ -26,16 +53,22 @@ let correctChars = 0;
 let incorrectChars = 0;
 let currentText = '';
 let currentCharIndex = 0;
+let difficulty = 'medium'; // easy, medium, hard
+let totalChars = 0;
+let bestWPM = parseInt(localStorage.getItem('bestWPM')) || 0;
+let bestAccuracy = parseInt(localStorage.getItem('bestAccuracy')) || 0;
 
 // Initialize the game
 function init() {
     currentText = getRandomText();
     displayText();
     textInput.value = '';
-    timeLeft = 60;
+    setDifficultyTime();
+    mediumBtn.classList.add('active');
     currentCharIndex = 0;
     correctChars = 0;
     incorrectChars = 0;
+    totalChars = 0;
     updateStats();
 }
 
@@ -51,9 +84,9 @@ function displayText() {
     
     chars.forEach((char, index) => {
         if (index < currentCharIndex) {
-            html += `<span class="text-green-500">${char}</span>`;
+            html += `<span style="color: var(--correct-color)">${char}</span>`;
         } else if (index === currentCharIndex) {
-            html += `<span class="bg-yellow-200">${char}</span>`;
+            html += `<span style="background-color: var(--current-bg)">${char}</span>`;
         } else {
             html += char;
         }
@@ -62,7 +95,7 @@ function displayText() {
     textDisplay.innerHTML = html;
     
     // Auto-scroll to current character
-    const currentCharElement = textDisplay.querySelector('span.bg-yellow-200');
+    const currentCharElement = textDisplay.querySelector('span[style*="background-color"]');
     if (currentCharElement) {
         currentCharElement.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
@@ -71,13 +104,20 @@ function displayText() {
 // Update game statistics
 function updateStats() {
     timeDisplay.textContent = timeLeft;
-    wpmDisplay.textContent = Math.round((correctChars / 5) * (60 / (60 - timeLeft)) || 0);
+    const currentWPM = Math.round((correctChars / 5) * (60 / (60 - timeLeft)) || 0);
+    wpmDisplay.textContent = currentWPM;
+    const accuracy = totalChars > 0 ? Math.round((correctChars / totalChars) * 100) : 100;
+    accuracyDisplay.textContent = accuracy;
     correctDisplay.textContent = correctChars;
     incorrectDisplay.textContent = incorrectChars;
+    const maxTime = { easy: 30, medium: 60, hard: 120 }[difficulty];
+    const progress = (timeLeft / maxTime) * 100;
+    progressFill.style.width = progress + '%';
 }
 
 // Check the typed character
 function checkChar(char) {
+    totalChars++;
     if (char === currentText[currentCharIndex]) {
         correctChars++;
         currentCharIndex++;
@@ -120,6 +160,20 @@ function startGame() {
             isPlaying = false;
             startButton.textContent = 'Qayta boshlash';
             startButton.disabled = false;
+            
+            // Save best scores
+            const maxTime = { easy: 30, medium: 60, hard: 120 }[difficulty];
+            const finalWPM = Math.round((correctChars / 5) / (maxTime / 60) || 0);
+            const finalAccuracy = totalChars > 0 ? Math.round((correctChars / totalChars) * 100) : 100;
+            
+            if (finalWPM > bestWPM) {
+                bestWPM = finalWPM;
+                localStorage.setItem('bestWPM', bestWPM);
+            }
+            if (finalAccuracy > bestAccuracy) {
+                bestAccuracy = finalAccuracy;
+                localStorage.setItem('bestAccuracy', bestAccuracy);
+            }
         }
     }, 1000);
 }
