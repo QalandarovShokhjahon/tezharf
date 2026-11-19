@@ -15,15 +15,17 @@
 
 /* Dark mode variables */
 .dark {
-    --bg-color: #111827;
-    --card-bg: #1f2937;
-    --text-color: #f9fafb;
-    --text-secondary: #d1d5db;
-    --border-color: #374151;
-    --button-bg: #3b82f6;
-    --button-hover: #2563eb;
-    --correct-color: #34d399;
-    --current-bg: #fbbf24;
+    --bg-color: #0B1120;
+    --card-bg: #151F32;
+    --input-bg: #1E293B;
+    --text-color: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --border-color: #334155;
+    --button-bg: #3B82F6;
+    --button-hover: #2563EB;
+    --correct-color: #22C55E;
+    --incorrect-color: #EF4444;
+    --current-bg: #1E40AF;
 }
 
 /* Apply variables */
@@ -33,10 +35,98 @@ body {
     transition: background-color 0.3s ease, color 0.3s ease;
     min-height: 100vh;
     position: relative;
+    overflow-x: hidden;
 }
 
-.dark body {
-    background: linear-gradient(135deg, var(--bg-color) 0%, rgba(17, 24, 39, 0.9) 100%);
+body.dark {
+    background: #0B1120;
+}
+
+/* Dark mode overrides for Tailwind utility classes */
+body.dark .main-card {
+    background: #151F32;
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+body.dark h1 {
+    color: #F8FAFC;
+}
+
+body.dark #text-display {
+    background-color: #1E293B;
+    color: #F8FAFC;
+    border: 1px solid #334155;
+}
+
+body.dark #text-input {
+    background-color: #1E293B;
+    color: #F8FAFC;
+    border-color: #334155;
+}
+
+body.dark #text-input::placeholder {
+    color: #64748B;
+}
+
+body.dark #text-input:focus {
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+    outline: none;
+}
+
+body.dark #text-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+body.dark .flex.justify-between span {
+    color: #94A3B8;
+}
+
+body.dark #progress-bar {
+    background-color: #1E293B;
+    border: 1px solid #334155;
+}
+
+body.dark .difficulty-btn {
+    background-color: #1E293B;
+    color: #94A3B8;
+    border-color: #334155;
+}
+
+body.dark .difficulty-btn:hover {
+    background-color: #3B82F6;
+    color: #FFFFFF;
+    border-color: #3B82F6;
+}
+
+body.dark .difficulty-btn.active {
+    background-color: #3B82F6;
+    color: #FFFFFF;
+    border-color: #3B82F6;
+}
+
+body.dark #start-btn,
+body.dark #theme-toggle {
+    background-color: #3B82F6;
+    color: #FFFFFF;
+}
+
+body.dark #start-btn:hover,
+body.dark #theme-toggle:hover {
+    background-color: #2563EB;
+}
+
+body.dark #start-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    body.dark .flex.justify-center.gap-4 {
+        flex-wrap: wrap;
+    }
 }
 
 .main-card {
@@ -59,10 +149,10 @@ body {
     background: linear-gradient(90deg, var(--button-bg), var(--button-hover));
 }
 
-/* Dark mode glassmorphism */
+/* Dark mode card styling */
 .dark .main-card {
-    background: rgba(31, 41, 55, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #151F32;
+    border: 1px solid rgba(148, 163, 184, 0.12);
 }
 
 /* Make the text display area more readable */
@@ -168,14 +258,95 @@ body {
 }
 
 /* Responsive design adjustments */
-@media (max-width: 640px) {
-    .flex.justify-between {
-        flex-direction: column;
-        gap: 0.5rem;
+@media (max-width: 768px) {
+    body .main-card {
+        padding: 1.25rem;
     }
-    
-    .flex.justify-between > span {
-        display: flex;
-        justify-content: space-between;
+
+    body .main-card h1 {
+        font-size: 1.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    body .flex.justify-center.gap-4 {
+        flex-wrap: wrap;
+    }
+
+    body #text-display {
+        font-size: 1.05rem;
+        padding: 1rem;
+        height: auto;
+        min-height: 8rem;
+    }
+}
+
+@media (max-width: 640px) {
+    body.p-4 {
+        padding: 0.75rem;
+    }
+
+    body .main-card {
+        padding: 1rem;
+    }
+
+    body .main-card h1 {
+        font-size: 1.5rem;
+        margin-bottom: 1.25rem;
+    }
+
+    body #theme-toggle {
+        top: 0.75rem;
+        right: 0.75rem;
+        padding: 0.4rem 0.6rem;
+        font-size: 0.75rem;
+    }
+
+    body .difficulty-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 0.5rem 0.25rem;
+        font-size: 0.8125rem;
+        white-space: nowrap;
+    }
+
+    body .flex.justify-between.items-center.mb-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+        gap: 0.375rem 0.5rem;
+    }
+
+    body .flex.justify-between.items-center.mb-2 > span {
+        font-size: 0.8125rem;
+    }
+
+    body #text-display {
+        font-size: 1rem;
+        padding: 0.75rem;
+    }
+
+    body #text-input {
+        font-size: 1rem;
+        padding: 0.75rem;
+    }
+
+    body #start-btn {
+        padding: 0.6rem 1.25rem;
+        font-size: 0.9375rem;
+    }
+}
+
+@media (max-width: 380px) {
+    body .main-card h1 {
+        font-size: 1.375rem;
+    }
+
+    body .difficulty-btn {
+        font-size: 0.75rem;
+        padding: 0.45rem 0.2rem;
+    }
+
+    body #theme-toggle {
+        font-size: 0.7rem;
+        padding: 0.35rem 0.5rem;
     }
 }
